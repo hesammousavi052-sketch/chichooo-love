@@ -1,1 +1,214 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای چیچووو ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: radial-gradient(circle, #35000d, #100005 65%, #050505);
+  color: white;
+  font-family: Tahoma, sans-serif;
+  text-align: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 20px;
+  background: rgba(20, 0, 7, 0.94);
+  border: 1px solid #a00030;
+  border-radius: 25px;
+  box-shadow: 0 0 35px #8b002d55;
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  to { transform: scale(1.15); }
+}
+
+h1 {
+  color: #ff4778;
+  font-size: 27px;
+}
+
+h2 {
+  color: #ff7898;
+  font-size: 21px;
+  line-height: 1.8;
+  min-height: 75px;
+}
+
+p {
+  color: #e8cbd3;
+  line-height: 2;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 25px;
+  align-items: center;
+}
+
+button {
+  width: 100%;
+  padding: 15px 12px;
+  border: 1px solid #ff527e;
+  border-radius: 15px;
+  background: #a90039;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+button:active {
+  background: #e00050;
+}
+
+#final {
+  display: none;
+}
+
+#final h1 {
+  font-size: 32px;
+  line-height: 1.9;
+  text-shadow: 0 0 20px #ff174f;
+}
+
+.small-note {
+  color: #bd8998;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <div class="heart">❤️</div>
+
+  <div id="game">
+    <h1>برای چیچووو 💌</h1>
+    <p>یه چندتا سؤال کوچولو دارم ازت...</p>
+
+    <h2 id="question"></h2>
+
+    <div class="buttons">
+      <button id="mainButton" onclick="chooseMain()"></button>
+      <button id="otherButton" onclick="chooseOther()"></button>
+    </div>
+
+    <p class="small-note" id="progress"></p>
+  </div>
+
+  <div id="final">
+    <div class="heart">💖</div>
+    <h1>دوشت دالم عیشقم🥺❤️</h1>
+    <p>اینم سورپرایز کوچولوی من برای توئه چیچو ❤️</p>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    question: "می‌دونی چقدر خاصی؟ 🥹",
+    main: "آره، خیلییی ❤️",
+    other: "نه، خودت بگو چقدر؟ 🥺"
+  },
+  {
+    question: "دلت یه سورپرایز کوچولو می‌خواد؟ 🎁",
+    main: "آرههه، زود باش 😍",
+    other: "اول یه راهنمایی بده 😂"
+  },
+  {
+    question: "حاضری یه حرف مهم بشنوی؟ ❤️",
+    main: "آره، گوشم با توئه 🥹",
+    other: "بگو ببینم چی شده؟ ❤️"
+  },
+  {
+    question: "چیچو عشقم، لطفاً منو ببخش 🥺❤️",
+    main: "معلومه که می‌بخشمت عشقم ❤️",
+    other: "هنوز یه کم نازم رو بکش 🥺",
+    final: true
+  }
+];
+
+let current = 0;
+let otherClicks = 0;
+
+const questionEl = document.getElementById("question");
+const mainButton = document.getElementById("mainButton");
+const otherButton = document.getElementById("otherButton");
+const progress = document.getElementById("progress");
+
+function showQuestion() {
+  const q = questions[current];
+
+  questionEl.textContent = q.question;
+  mainButton.textContent = q.main;
+  otherButton.textContent = q.other;
+
+  mainButton.style.transform = "scale(1)";
+  otherButton.style.transform = "scale(1)";
+  otherClicks = 0;
+
+  progress.textContent =
+    current < 3 ? `سؤال ${current + 1} از ۴` : "آخرین سؤال ❤️";
+}
+
+function chooseMain() {
+  nextQuestion();
+}
+
+function chooseOther() {
+  if (current === 3) {
+    nextQuestion();
+    return;
+  }
+
+  otherClicks++;
+
+  const mainSize = Math.min(1 + otherClicks * 0.13, 1.65);
+  const otherSize = Math.max(1 - otherClicks * 0.13, 0.35);
+
+  mainButton.style.transform = `scale(${mainSize})`;
+  otherButton.style.transform = `scale(${otherSize})`;
+}
+
+function nextQuestion() {
+  current++;
+
+  if (current >= questions.length) {
+    document.getElementById("game").style.display = "none";
+    document.getElementById("final").style.display = "block";
+    return;
+  }
+
+  showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+  </html>
+
